@@ -1107,7 +1107,7 @@ Dùng bài chung khi thao tác sơ cứu giống nhau và nguồn hỗ trợ c�
 
 Chạy `python tools/generate_data_reference.py --check` để kiểm tra tài liệu khớp bộ dữ liệu.
 Khi nội dung thay đổi, sinh lại bằng `python tools/generate_data_reference.py`. Không chỉnh bản sinh độc lập với JSON.
-Dấu kiểm dữ liệu SHA-256: `76d4bf84f736efa013f3f68fbdcec1012cf14c50991dc30d6d0933e871223eae`.
+Dấu kiểm dữ liệu SHA-256 (LF): `079e255de66850e2bf74bfb75880696e4c28912b087ed591a050ce76ea17c768`.
 
 ### Thuật ngữ
 

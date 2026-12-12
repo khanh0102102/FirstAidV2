@@ -150,7 +150,9 @@ def render(data):
     line('### Kiểm tra đồng bộ');line()
     line('Chạy `python tools/generate_data_reference.py --check` để kiểm tra tài liệu khớp bộ dữ liệu.')
     line('Khi nội dung thay đổi, sinh lại bằng `python tools/generate_data_reference.py`. Không chỉnh bản sinh độc lập với JSON.')
-    line(f"Dấu kiểm dữ liệu SHA-256: `{hashlib.sha256(DATA.read_bytes()).hexdigest()}`.")
+    # Match the LF representation stored in Git, including on Windows.
+    canonical_data = DATA.read_bytes().replace(b"\r\n", b"\n")
+    line(f"Dấu kiểm dữ liệu SHA-256 (LF): `{hashlib.sha256(canonical_data).hexdigest()}`.")
     line()
     line('### Thuật ngữ');line()
     line('- CPR: Hồi sức tim phổi. AED: Máy khử rung tự động ngoài lồng ngực.')
