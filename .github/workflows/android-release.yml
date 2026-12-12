@@ -1,0 +1,72 @@
+name: FirstAidV2 Android release
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v2.*']
+permissions:
+  contents: read
+jobs:
+  android-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: firstaid-v2-release
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      FASTLANE_OPT_OUT: '1'
+      FASTLANE_SKIP_UPDATE_CHECK: '1'
+      LANG: en_US.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+        # Match the Git object format of khanh0102102/FirstAidV2.
+        env:
+          GIT_DEFAULT_HASH: sha256
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.6'
+          channel: stable
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          working-directory: mobile
+          bundler-cache: true
+      - name: Install Android build tools and Dart dependencies
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0" "platforms;android-36" "ndk;28.2.13676358"
+          flutter pub get --enforce-lockfile
+      - name: Fastlane checks, signing and verification
+        env:
+          V2_KEYSTORE_BASE64: ${{ secrets.V2_KEYSTORE_BASE64 }}
+          V2_STORE_PASSWORD: ${{ secrets.V2_STORE_PASSWORD }}
+          V2_KEY_PASSWORD: ${{ secrets.V2_KEY_PASSWORD }}
+          V2_KEY_ALIAS: ${{ secrets.V2_KEY_ALIAS }}
+          V2_CERT_SHA256: ${{ secrets.V2_CERT_SHA256 }}
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: bundle exec fastlane android release
+      - name: Write build report
+        run: |
+          echo '## FirstAidV2 Android' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~json' >> "$GITHUB_STEP_SUMMARY"
+          cat build/signature-report.json >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firstaidv2-${{ github.run_id }}
+          if-no-files-found: error
+          path: |
+            mobile/build/app/outputs/flutter-apk/app-release.apk
+            mobile/build/app/outputs/bundle/release/app-release.aab
+            mobile/build/signature-report.json
+            mobile/fastlane/report.xml

@@ -1,0 +1,87 @@
+{
+  "final-test": [
+    "✔ AI diagnostics report actual mode and bounded safe metadata only (51.6441ms)",
+    "✔ explicit database credentials reach pg with URL escaping and override URL credentials (1.7374ms)",
+    "✔ category writes reject codes outside the mobile catalogue before querying the database (0.5335ms)",
+    "✔ catalogue search matches names and codes without accents and treats wildcards literally (0.6674ms)",
+    "✔ Flyway CRC32 matches the standard vector and ignores BOM/line endings (0.1955ms)",
+    "✔ preserves emergency gate without treating educational questions as incidents (1.8744ms)",
+    "✔ gateway follows the shared AI incident contract even when the provider is unavailable (1.0344ms)",
+    "✔ validates request IDs, age and bounded user context (0.4069ms)",
+    "✔ rejects revisions with fractional or unsafe values (0.1631ms)",
+    "✔ image decoder re-encodes pixels and drops metadata/trailing data (24.4346ms)",
+    "✔ rejects arbitrary bytes, disguised formats, overlarge input and pixel bombs (58.0802ms)",
+    "✔ configuration accepts legacy JDBC URLs while requiring a session secret (1.6406ms)",
+    "ℹ tests 12",
+    "ℹ pass 12",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ duration_ms 330.5851"
+  ],
+  "final-test-integration": [
+    "✔ existing clients retain auth, CRUD, publication, media and snapshot behavior on PostgreSQL (1266.9791ms)",
+    "✔ text and image gateways validate provenance, age, multipart and upstream failures (1730.3356ms)",
+    "✔ Supabase projection, withdrawal, rollback and RLS on disposable PostgreSQL (1130.6761ms)",
+    "✔ V5 rejects incompatible legacy categories without deleting content or partially migrating (674.016ms)",
+    "✔ migrations initialize a fresh database and are idempotent (980.6033ms)",
+    "✔ adopts verified Flyway V1–V3 without rebuilding or losing domain data (180.9268ms)",
+    "✔ fails closed on changed migration checksums and untracked databases (273.8759ms)",
+    "✔ health works without database sessions; readiness and diagnostics do not expose secrets (70.3214ms)",
+    "✔ category bounds, media reuse/deletion and transactional audit are enforced (1561.2779ms)",
+    "✔ password changes and CLI reset revoke all sessions, including access to private media (1687.7708ms)",
+    "✔ media deletion waits for attachments and an attachment cannot commit after deletion (569.3467ms)",
+    "✔ CLI migrates/seeds, boots the server and passes the existing PowerShell smoke script (3534.4696ms)",
+    "ℹ tests 27",
+    "ℹ pass 27",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ duration_ms 4266.8954"
+  ],
+  "final-test-system": [
+    "✔ Node + real FastAPI: grounded retrieval, multipart, ETag and publish/unpublish refresh (4682.6519ms)",
+    "ℹ tests 1",
+    "ℹ pass 1",
+    "ℹ fail 0",
+    "ℹ cancelled 0",
+    "ℹ skipped 0",
+    "ℹ duration_ms 4949.4131"
+  ],
+  "final-admin": [
+    "Tests  23 passed (23)"
+  ],
+  "final-admin-build": [
+    "✓ built in 453ms"
+  ],
+  "admin-browser": [
+    "7 passed (20.7s)"
+  ],
+  "admin-live-final": [
+    "1 passed (2.9s)"
+  ],
+  "python-final": [
+    "SKIPPED [1] tools\\tests\\test_step_media_live.py:17: Set FIRSTAID_MEDIA_TEST_URL to a disposable backend",
+    "113 passed, 1 skipped, 1 warning in 6.62s"
+  ],
+  "fastlane-v2": [
+    "[18:43:39]: ▸ No issues found! (ran in 1.3s)",
+    "[18:43:41]: ▸ 00:00 +0: mobile/test/architecture_test.dart: Production imports, exports and parts respect dependency direction",
+    "[18:43:41]: ▸ 00:00 +1: mobile/test/architecture_test.dart: Guard rejects common shortcuts",
+    "[18:43:48]: ▸ 00:06 +65 ~1: All tests passed!",
+    "[18:45:01]: fastlane.tools finished successfully 🎉"
+  ],
+  "android-live-final": [
+    "00:00 +0: Android cache copy is deleted while image preview remains in RAM",
+    "00:00 +1: Real PostgreSQL, Node.js, RAG and Android share reviewed app data",
+    "00:02 +2: (tearDownAll)",
+    "00:02 +2: All tests passed!"
+  ],
+  "android-ocr4": [
+    "00:00 +0: Android ML Kit reads a rendered catalogue title offline",
+    "ML Kit catalogue screenshot: [Cam, Chảy máu cam]",
+    "FIRSTAID_V2_MLKIT captured=238092 catalogue=24 matches=1 selection=verified",
+    "00:05 +1: (tearDownAll)",
+    "00:05 +1: All tests passed!"
+  ]
+}

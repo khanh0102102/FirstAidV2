@@ -1,0 +1,16 @@
+# Dependencies and package manager cache
+node_modules/
+.npm-cache/
+
+# Local configuration and test infrastructure
+.env
+.test-runtime/
+
+# Generated output
+coverage/
+dist/
+*.log
+
+# Editor settings
+.idea/
+.vscode/

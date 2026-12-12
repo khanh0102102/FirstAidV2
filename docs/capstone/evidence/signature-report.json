@@ -1,0 +1,18 @@
+{
+  "applicationId": "vn.firstaid.community.v2",
+  "certificateSha256": "6596BFE05C3F9AB73FFECBC7CC0204C75061F5BC0D1A8F1CCB906FC55C532D6B",
+  "verifiedAt": "2026-12-12T11:45:00.937Z",
+  "signatures": "apksigner + jarsigner -strict",
+  "artifacts": [
+    {
+      "file": "app-release.apk",
+      "size": 85983185,
+      "sha256": "443fcdfa253ee3de9f39391149e90a4b2544b90e4cde5bb33e66445610df8f9a"
+    },
+    {
+      "file": "app-release.aab",
+      "size": 67859422,
+      "sha256": "c4a451af6fb065b55cd4dbff13a3e2ad25959a17fd6071be0cbf8ce775316467"
+    }
+  ]
+}

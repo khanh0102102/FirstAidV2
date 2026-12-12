@@ -1,0 +1,5 @@
+﻿INFO         | Graphics Adapter Vendor Google (NVIDIA Corporation)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2)
+INFO         |   androidboot.qemu.vsync=60
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+  DisplayDeviceInfo{"Built-in Screen": 1080 x 2400, modeId 1, renderFrameRate 60.000004

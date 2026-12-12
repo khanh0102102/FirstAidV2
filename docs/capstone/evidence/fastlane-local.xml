@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="fastlane.lanes">
+    
+    
+    
+      
+      <testcase classname="fastlane.lanes" name="0: opt_out_usage" time="0.00073970016092062">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="1: default_platform" time="0.0006367997266352177">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="2: Switch to android test lane" time="0.00037720007821917534">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="3: flutter.bat analyze --no-pub" time="2.2718183998949826">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="4: flutter.bat test --no-pub --reporter expanded" time="9.331859599798918">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="5: Switch to android build lane" time="0.0005497001111507416">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="6: flutter.bat build apk --release" time="57.76809889962897">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="7: flutter.bat build appbundle --release" time="10.56456520035863">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="8: Switch to android verify lane" time="0.00041999993845820427">
+        
+      </testcase>
+    
+      
+      <testcase classname="fastlane.lanes" name="9: node fastlane/verify.cjs" time="3.8121501998975873">
+        
+      </testcase>
+    
+  </testsuite>
+</testsuites>
