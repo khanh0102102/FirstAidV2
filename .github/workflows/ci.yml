@@ -26,6 +26,9 @@ jobs:
     steps:
       # Official action usage: github.com/actions/{checkout,setup-node,setup-python}
       - uses: actions/checkout@v4
+        # Match the Git object format of khanh0102102/FirstAidV2.
+        env:
+          GIT_DEFAULT_HASH: sha256
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -88,6 +91,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        # Match the Git object format of khanh0102102/FirstAidV2.
+        env:
+          GIT_DEFAULT_HASH: sha256
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
