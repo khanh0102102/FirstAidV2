@@ -1,0 +1,15 @@
+﻿airplane mode enabled
+wifi_on 0
+mobile_data 0
+12-12 18:37:29.825  3410  3488 I DynamiteModule: Selected local version of com.google.mlkit.dynamite.text.latin
+12-12 18:37:30.001  3410  3491 I tflite  : Initialized TensorFlow Lite runtime.
+12-12 18:37:30.003  3410  3491 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-12 18:37:30.016  3410  3502 I native  : I0000 00:00:1797075450.016177    3502 multi_pass_line_recognition_mutator.cc:364] Finished preloading a recognizer for "Latn"
+ML Kit catalogue screenshot: [Cam, Chảy máu cam]
+
+Signed release 
+443fcdfa253ee3de9f39391149e90a4b2544b90e4cde5bb33e66445610df8f9a
+Airplane mode enabled
+12-12 18:46:34.851  5198  5364 I DynamiteModule: Selected local version of com.google.mlkit.dynamite.text.latin
+12-12 18:46:34.930  5198  5367 I tflite  : Initialized TensorFlow Lite runtime.
+12-12 18:46:34.939  5198  5375 I native  : I0000 00:00:1797075994.939761    5375 multi_pass_line_recognition_mutator.cc:364] Finished preloading a recognizer for "Latn"

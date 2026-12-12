@@ -1,0 +1,29 @@
+{
+  "unchangedFiles": 47,
+  "versions": [
+    {
+      "schema": 1,
+      "articles": 24,
+      "categories": 18,
+      "sources": 17,
+      "steps": 79,
+      "etag304": true
+    },
+    {
+      "schema": 2,
+      "articles": 24,
+      "categories": 18,
+      "sources": 17,
+      "steps": 79,
+      "etag304": true
+    }
+  ],
+  "chat": {
+    "stages": [
+      "retrieving",
+      "checking_sources"
+    ],
+    "mode": "extractive",
+    "citations": 3
+  }
+}
