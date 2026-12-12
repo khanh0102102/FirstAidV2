@@ -1,0 +1,63 @@
+# Python / Virtual Environment
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+venv/
+*.env
+
+# Flutter / Dart
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/
+mobile/.pub-cache/
+mobile/.pub/
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/.idea/
+
+# IDE & OS
+.vscode/
+.DS_Store
+*.log
+
+# Local application services, databases and credentials
+/.local/
+/.local-tools/
+/artifacts/
+
+*.p12
+*.keystore
+*.jks
+*.pem
+*.key
+**/key.properties
+**/.env.*.local
+**/.env.local
+**/.bundle/
+**/vendor/bundle/
+**/fastlane/report.xml
+mobile/fastlane/README.md
+admin/test-results/
+admin/playwright-report/
+
+# Private configuration and signed builds
+**/.env.*
+!**/.env.example
+!admin/.env.demo
+**/credentials.json
+**/gemini-key.txt
+*.aab
+*.apk
+*.pfx
+
+# Local audit reports and workstation inventories
+/docs/capstone/evidence/source-*.json
+/docs/capstone/evidence/phase*.json
+/docs/capstone/SOURCE_INTEGRITY_REPORT.md
+/docs/capstone/BASELINE_AUDIT.md
+/docs/capstone/MIGRATION_PLAN.md
+/tools/check-integrity.cjs
