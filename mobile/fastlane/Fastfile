@@ -1,0 +1,81 @@
+require "base64"
+opt_out_usage
+
+skip_docs
+default_platform(:android)
+
+MOBILE = File.expand_path("..", __dir__)
+FLUTTER = Gem.win_platform? ? "flutter.bat" : "flutter"
+
+def run_flutter(*arguments)
+  Dir.chdir(MOBILE) { sh(FLUTTER, *arguments) }
+end
+
+def release_options
+  values = %w[API_BASE_URL SUPABASE_URL SUPABASE_PUBLISHABLE_KEY]
+  values.filter_map do |key|
+    value = ENV.fetch(key, "")
+    next if value.empty?
+    if key == "SUPABASE_PUBLISHABLE_KEY"
+      UI.user_error!("Use a publishable key") unless value.start_with?("sb_publishable_")
+    else
+      UI.user_error!("Use HTTPS for release") unless value.start_with?("https://")
+    end
+    "--dart-define=#{key}=#{value}"
+  end
+end
+
+platform :android do
+  desc "Analyze and run Flutter tests including architecture rules"
+  lane :test do
+    run_flutter("analyze", "--no-pub")
+    run_flutter("test", "--no-pub", "--reporter", "expanded")
+  end
+
+  desc "Build signed Android release APK and bundle"
+  lane :build do
+    registrant = File.join(MOBILE, "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java")
+    %w[apk appbundle].each do |kind|
+      # Flutter regenerates the Android registrant without dev-only plugins in release mode.
+      run_flutter("build", kind, "--release", *release_options)
+      plugins = File.file?(registrant) ? File.read(registrant) : ""
+      unless plugins.include?("SqflitePlugin") && !plugins.include?("IntegrationTestPlugin")
+        UI.user_error!("Unexpected Android plugin registration for release")
+      end
+    end
+  end
+
+  desc "Check both signatures, certificate and SHA-256 digests"
+  lane :verify do
+    Dir.chdir(MOBILE) { sh("node", "fastlane/verify.cjs") }
+  end
+
+  desc "Run quality checks, sign and verify without uploading to a store"
+  lane :release do
+    test
+    ci_key = ENV["V2_KEYSTORE_BASE64"]
+    key_path = File.join(MOBILE, "android", "v2-ci-upload.p12")
+    created = false
+    begin
+      if ci_key
+        %w[V2_STORE_PASSWORD V2_KEY_ALIAS V2_KEY_PASSWORD V2_CERT_SHA256].each do |name|
+          UI.user_error!("Missing #{name}") if ENV.fetch(name,"").empty?
+        end
+        File.open(key_path, File::WRONLY | File::CREAT | File::EXCL, 0600) do |file|
+          created = true
+          file.binmode
+          file.write(Base64.strict_decode64(ci_key.strip))
+        end
+        ENV["V2_KEYSTORE_FILE"] = key_path
+        ENV.delete("V2_KEYSTORE_BASE64")
+      elsif ENV["GITHUB_ACTIONS"] == "true"
+        UI.user_error!("CI signing secrets missing")
+      end
+      build
+      verify
+    ensure
+      File.delete(key_path) if created && File.file?(key_path)
+      ENV.delete("V2_KEYSTORE_FILE") if created
+    end
+  end
+end
