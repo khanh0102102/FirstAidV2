@@ -1,0 +1,27 @@
+{
+  "api": "http://127.0.0.1:8280/api/v1",
+  "admin": "http://127.0.0.1:5273",
+  "counts": {
+    "categories": 18,
+    "articles": 24,
+    "sources": 17
+  },
+  "snapshot_304": true,
+  "admin_login_logout": true,
+  "csrf_write_protection": true,
+  "public_lists_match_snapshot": true,
+  "chat_checks": [
+    {
+      "status": "answered",
+      "citations": 3
+    },
+    {
+      "status": "answered",
+      "citations": 2
+    },
+    {
+      "status": "clarification_needed",
+      "citations": 0
+    }
+  ]
+}
