@@ -19,6 +19,9 @@ jobs:
       LANG: en_US.UTF-8
     steps:
       - uses: actions/checkout@v4
+        # Match the Git object format of khanh0102102/FirstAidV2.
+        env:
+          GIT_DEFAULT_HASH: sha256
         with:
           persist-credentials: false
       - uses: actions/setup-java@v4
